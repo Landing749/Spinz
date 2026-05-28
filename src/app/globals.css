@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --font-display: "Exo 2", system-ui, sans-serif;
+  --font-body:    "DM Sans", system-ui, sans-serif;
+
+  --bg:  #05050d;
+  --bg2: #090916;
+  --bg3: #0e0e22;
+  --bg4: #131330;
+
+  --b1: #16163a;
+  --b2: #1f1f48;
+  --b3: #282860;
+
+  --tx:    #e8e8f8;
+  --tx2:   #a0a0c0;
+  --muted: #58587a;
+
+  --cy:  #00e5ff;
+  --pk:  #ff3d71;
+  --gn:  #00ff88;
+  --pu:  #b44fff;
+  --yw:  #fbbf24;
+
+  --cy-dim: rgba(0, 229, 255, 0.12);
+  --pk-dim: rgba(255,  61, 113, 0.12);
+  --gn-dim: rgba(0, 255, 136, 0.12);
+  --pu-dim: rgba(180,  79, 255, 0.12);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+html, body {
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Custom scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--b2); border-radius: 4px; }
+
+/* ── Rank badge glow ─────────────────────────────────────────────────────── */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 0 8px var(--rank-glow, transparent);
+}
+.rank-badge-sm  { font-size: 10px; padding: 2px 8px; }
+.rank-badge-md  { font-size: 12px; padding: 3px 11px; }
+.rank-badge-lg  { font-size: 15px; padding: 4px 14px; }
+.rank-badge-xl  { font-size: 20px; padding: 6px 18px; }
+
+/* ── Live pulse dot ──────────────────────────────────────────────────────── */
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pk);
+  display: inline-block;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+/* ── Bracket ─────────────────────────────────────────────────────────────── */
+.bracket-connector::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  background: var(--b2);
+}
+
+/* ── Input / select resets ───────────────────────────────────────────────── */
+select option { background: var(--bg3); }
+
+/* ── Rating bar animation ────────────────────────────────────────────────── */
+.rating-bar { transition: height 0.35s ease; }
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1;   transform: scale(1);   }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Responsive sidebar spacer ───────────────────────────────────────────── */
+@media (max-width: 800px) {
+  .sidebar-spacer { display: none; }
+  body { padding-bottom: 68px; }
+}
