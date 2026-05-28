@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { getRankFromMMR } from "@/lib/ranking";
 
 // ── Spinner ───────────────────────────────────────────────────────────────────
 interface SpinnerProps { size?: number; }
-export function Spinner({ size = 20 }: SpinnerProps) {
+export function Spinner({ size = 20 }: SpinnerProps): React.ReactElement {
   return (
     <div
       style={{
@@ -21,7 +21,7 @@ export function Spinner({ size = 20 }: SpinnerProps) {
 }
 
 // ── Live badge ────────────────────────────────────────────────────────────────
-export function LiveBadge() {
+export function LiveBadge(): React.ReactElement {
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: 5,
@@ -43,7 +43,7 @@ interface StatCardProps {
   color?:   string;
   onClick?: () => void;
 }
-export function StatCard({ value, label, sub, color, onClick }: StatCardProps) {
+export function StatCard({ value, label, sub, color, onClick }: StatCardProps): React.ReactElement {
   return (
     <div
       onClick={onClick}
@@ -68,8 +68,8 @@ export function StatCard({ value, label, sub, color, onClick }: StatCardProps) {
 
 // ── Tag ───────────────────────────────────────────────────────────────────────
 type TagVariant = "cy" | "pk" | "gn" | "pu" | "yw" | "mu";
-interface TagProps { children: React.ReactNode; variant?: TagVariant; className?: string; }
-export function Tag({ children, variant = "mu", className = "" }: TagProps) {
+interface TagProps { children: React.ReactNode; variant?: TagVariant; className?: string; style?: React.CSSProperties; }
+export function Tag({ children, variant = "mu", className = "", style }: TagProps): React.ReactElement {
   const styles: Record<TagVariant, React.CSSProperties> = {
     cy: { background: "var(--cy-dim)", color: "var(--cy)" },
     pk: { background: "var(--pk-dim)", color: "var(--pk)" },
@@ -79,7 +79,7 @@ export function Tag({ children, variant = "mu", className = "" }: TagProps) {
     mu: { background: "var(--bg4)", color: "var(--muted)" },
   };
   return (
-    <span className={className} style={{
+    <span className={className} style={{ ...style,
       display: "inline-flex", alignItems: "center", padding: "2px 7px",
       borderRadius: 4, fontSize: 10.5, fontWeight: 600, ...styles[variant],
     }}>
@@ -95,7 +95,7 @@ interface ModalProps {
   children: React.ReactNode;
   wide?:    boolean;
 }
-export function Modal({ title, onClose, children, wide = false }: ModalProps) {
+export function Modal({ title, onClose, children, wide = false }: ModalProps): React.ReactElement {
   return (
     <div
       style={{
@@ -127,7 +127,7 @@ export function Modal({ title, onClose, children, wide = false }: ModalProps) {
 import type { ToastItem } from "@/hooks/useToast";
 
 interface ToastProps { toast: ToastItem; onClose: () => void; }
-export function Toast({ toast: t, onClose }: ToastProps) {
+export function Toast({ toast: t, onClose }: ToastProps): React.ReactElement {
   useEffect(() => { const timer = setTimeout(onClose, 3200); return () => clearTimeout(timer); }, [onClose]);
   const icon  = t.type === "ok" ? "✓" : t.type === "err" ? "✕" : "ℹ";
   const color = t.type === "ok" ? "var(--gn)" : t.type === "err" ? "var(--pk)" : "var(--cy)";
@@ -145,7 +145,7 @@ export function Toast({ toast: t, onClose }: ToastProps) {
   );
 }
 
-export function Toaster({ toasts, remove }: { toasts: ToastItem[]; remove: (id: string) => void }) {
+export function Toaster({ toasts, remove }: { toasts: ToastItem[]; remove: (id: string) => void }): React.ReactElement {
   return (
     <div style={{ position: "fixed", bottom: 18, right: 18, zIndex: 9999, display: "flex", flexDirection: "column", gap: 8 }}>
       {toasts.map(t => <Toast key={t.id} toast={t} onClose={() => remove(t.id)} />)}
@@ -155,7 +155,7 @@ export function Toaster({ toasts, remove }: { toasts: ToastItem[]; remove: (id: 
 
 // ── Rating graph ──────────────────────────────────────────────────────────────
 interface RatingGraphProps { history: number[]; height?: number; }
-export function RatingGraph({ history, height = 100 }: RatingGraphProps) {
+export function RatingGraph({ history, height = 100 }: RatingGraphProps): React.ReactElement {
   const h   = history.length ? history : [1000, 1050, 980, 1100, 1200, 1180, 1260];
   const mx  = Math.max(...h), mn = Math.min(...h), rng = mx - mn || 1;
   return (

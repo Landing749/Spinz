@@ -9,7 +9,7 @@ import { Tag, Spinner }   from "@/components/ui";
 import Avatar             from "@/components/ui/Avatar";
 import RankBadge          from "@/components/ui/RankBadge";
 import { btnPrimary, btnSecondary, btnGhost, Fg, inp, Empty } from "@/components/tournaments/TournamentsPage";
-import type { AppData, User } from "@/types";
+import type { AppData, User, Tournament, Match } from "@/types";
 import type { ToastType } from "@/hooks/useToast";
 
 interface Props { user: User; data: AppData; toast: (m: string, t?: ToastType) => void; }
@@ -86,8 +86,8 @@ export default function AdminPage({ user, data, toast }: Props) {
 
 // ── Overview ──────────────────────────────────────────────────────────────────
 function OverviewTab({ users, tourns, matches, data }: {
-  users: User[]; tourns: ReturnType<typeof Object.values<typeof data.tournaments>>;
-  matches: ReturnType<typeof Object.values<typeof data.matches>>; data: AppData;
+  users: User[]; tourns: Tournament[];
+  matches: Match[]; data: AppData;
 }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
@@ -211,7 +211,7 @@ function UsersTab({ users, onRoleChange, onMMRAdjust }: {
 // ── Matches ───────────────────────────────────────────────────────────────────
 function MatchesTab({ users, matches, data, toast }: {
   users: User[];
-  matches: ReturnType<typeof Object.values<typeof data.matches>>;
+  matches: Match[];
   data: AppData;
   toast: (m: string, t?: ToastType) => void;
 }) {
